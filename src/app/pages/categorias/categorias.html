@@ -1,1 +1,39 @@
-<h3>Gestión de Categorías</h3>
+<div class="row">
+    <div class="col-md-4">
+        <div class="card p-3 shadow-sm">
+            <h5>Nueva Categoría</h5>
+            <input type="text" [(ngModel)]="nueva.nombre" class="form-control mb-2" placeholder="Nombre">
+
+            <input type="text" [(ngModel)]="nueva.descripcion" class="form-control mb-
+2" placeholder="Descripción">
+
+            <button (click)="registrar()" class="btn btn-primary w-
+100">Guardar</button>
+
+        </div>
+    </div>
+    <div class="col-md-8">
+        <h3>Lista de Categorías</h3>
+        <table class="table table-hover mt-3">
+            <thead class="table-dark">
+                <tr>
+                    <th>ID</th>
+                    <th>Nombre</th>
+                    <th>Descripción</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let c of lista">
+                    <td>{{c.id}}</td>
+                    <td>{{c.nombre}}</td>
+                    <td>{{c.descripcion}}</td>
+
+                    <td><button (click)="borrar(c.id)" class="btn btn-danger btn-
+sm">Eliminar</button></td>
+
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
